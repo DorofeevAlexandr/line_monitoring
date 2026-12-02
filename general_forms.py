@@ -35,8 +35,25 @@ class FrameTechnologicalScheme(tk.LabelFrame):
     def __init__(self, parent=None):
         tk.LabelFrame.__init__(self, parent)
         self.pack(expand=1)
+
         canvas = tk.Canvas(self)
         x0, y0 = 30, 100
+        row_count, col_count = 6, 4
+        table_width, table_height = 1800, 800
+
+        row_height = table_height // row_count
+        col0_width = 500
+        col_width = (table_width - col0_width) // (col_count - 1)
+
+        # Рисуем таблицу
+        canvas.create_rectangle(x0, y0, x0 + table_width, y0 + table_height, width=3)
+        # Рисуем строки таблицы
+        for row_num in range(1, row_count):
+            canvas.create_line(x0, y0 + row_height * row_num, x0 + table_width, y0 + row_height * row_num, dash=(4, 2))
+        # Рисуем колонки таблицы
+        for col_num in range(col_count - 1):
+            x = x0 + col0_width + col_width * col_num
+            canvas.create_line(x, y0, x, y0 + table_height, dash=(4, 2))
 
         canvas.pack(fill=tk.BOTH, expand=1)
         self.label_current_speed = tk.Label(self, text='Скорость линии')
