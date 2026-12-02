@@ -37,9 +37,9 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         self.pack(expand=1)
 
         canvas = tk.Canvas(self)
-        x0, y0 = 30, 100
+        x0, y0 = 30, 150
         row_count, col_count = 6, 4
-        table_width, table_height = 1800, 800
+        table_width, table_height = 1800, 760
 
         row_height = table_height // row_count
         col0_width = 500
@@ -57,16 +57,17 @@ class FrameTechnologicalScheme(tk.LabelFrame):
 
         canvas.pack(fill=tk.BOTH, expand=1)
         self.label_current_speed = tk.Label(self, text='Скорость линии')
+        self.label_current_speed.config(font=("Times", "64"))
+        self.label_current_speed.place(x=20, y=30)
+
         self.label_current_speed_val = tk.Label(self, text='1234, м')
         self.label_current_speed_val.config(font=("Times", "100", "bold"), bg="Black", fg='Red')
-        self.label_current_speed.place(x=x0, y=y0)
-        self.label_current_speed_val.place(x=x0 + 300, y=y0)
-
+        self.label_current_speed_val.place(x=700, y=3)
 
 
         self.label_status_test_2 = tk.Label(self, text='Статус 2')
         self.label_status_test_2.config(font=("Times", "40", "bold"), bg="White")
-        self.label_status_test_2.place(x=x0, y=y0 + 300)
+        self.label_status_test_2.place(x=x0, y=y0+table_height+5)
 
     def update_values(self):
         pass
