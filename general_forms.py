@@ -112,6 +112,84 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         self.label_kmv.config(font=("Times", "36"), bg=bg_lab, fg=fg_lab)
         self.label_kmv.place(x=x[0], y=y[6])
 
+        # Заполняем значения таблицы статистики
+        font_lab_value = ("Times", "70", "bold")
+        y = []
+        for row_num in range(row_count + 1):
+            y.append(y0 + row_height * row_num + row_height // 20)
+
+        self.lab_count_minute_line_run_1 = tk.Label(self, text='12345678')
+        self.lab_count_minute_line_run_1.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_count_minute_line_run_1.place(x=x[1], y=y[1])
+
+        self.lab_count_minute_line_run_2 = tk.Label(self, text='12345678')
+        self.lab_count_minute_line_run_2.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_count_minute_line_run_2.place(x=x[2], y=y[1])
+
+        self.lab_count_minute_line_run = tk.Label(self, text='12345678')
+        self.lab_count_minute_line_run.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_count_minute_line_run.place(x=x[3], y=y[1])
+
+        self.lab_max_value_1 = tk.Label(self, text='12345678')
+        self.lab_max_value_1.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_max_value_1.place(x=x[1], y=y[2])
+
+        self.lab_max_value_2 = tk.Label(self, text='12345678')
+        self.lab_max_value_2.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_max_value_2.place(x=x[2], y=y[2])
+
+        self.lab_max_value = tk.Label(self, text='12345678')
+        self.lab_max_value.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_max_value.place(x=x[3], y=y[2])
+
+        self.lab_average_speed_1 = tk.Label(self, text='12345678')
+        self.lab_average_speed_1.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_average_speed_1.place(x=x[1], y=y[3])
+
+        self.lab_average_speed_2 = tk.Label(self, text='12345678')
+        self.lab_average_speed_2.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_average_speed_2.place(x=x[2], y=y[3])
+
+        self.lab_average_speed = tk.Label(self, text='12345678')
+        self.lab_average_speed.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_average_speed.place(x=x[3], y=y[3])
+
+        self.lab_made_kabel_1 = tk.Label(self, text='12345678')
+        self.lab_made_kabel_1.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_made_kabel_1.place(x=x[1], y=y[4])
+
+        self.lab_made_kabel_2 = tk.Label(self, text='12345678')
+        self.lab_made_kabel_2.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_made_kabel_2.place(x=x[2], y=y[4])
+
+        self.lab_made_kabel = tk.Label(self, text='12345678')
+        self.lab_made_kabel.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_made_kabel.place(x=x[3], y=y[4])
+
+        self.lab_stop_count_1 = tk.Label(self, text='12345678')
+        self.lab_stop_count_1.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_stop_count_1.place(x=x[1], y=y[5])
+
+        self.lab_stop_count_2 = tk.Label(self, text='12345678')
+        self.lab_stop_count_2.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_stop_count_2.place(x=x[2], y=y[5])
+
+        self.lab_stop_count = tk.Label(self, text='12345678')
+        self.lab_stop_count.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_stop_count.place(x=x[3], y=y[5])
+
+        self.lab_kmv_1 = tk.Label(self, text='12345678')
+        self.lab_kmv_1.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_kmv_1.place(x=x[1], y=y[6])
+
+        self.lab_kmv_2 = tk.Label(self, text='12345678')
+        self.lab_kmv_2.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_kmv_2.place(x=x[2], y=y[6])
+
+        self.lab_kmv = tk.Label(self, text='12345678')
+        self.lab_kmv.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
+        self.lab_kmv.place(x=x[3], y=y[6])
+
 
         self.label_status_test_2 = tk.Label(self, text='Статус 2')
         self.label_status_test_2.config(font=("Times", "40", "bold"), bg="White")
