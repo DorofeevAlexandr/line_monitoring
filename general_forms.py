@@ -242,14 +242,13 @@ def load_params():
     if os.path.isfile(PARAMS_FILENAME):
         with open(PARAMS_FILENAME, 'r') as json_file:
             data = json.load(json_file)
-            print(data)
+            return data
+    else:
+        return dict()
 
 def save_params():
-    data = {'LINE_NUMBER' : 23
-
-    }
     with open(PARAMS_FILENAME, 'w', encoding="utf-8") as outfile:
-        json.dump(data, outfile)
+        json.dump(params, outfile)
 
 
 def on_closing():
@@ -264,7 +263,9 @@ def write_parametr(key, value):
 # update()
 window.after(3000, update)
 if 'normal' == window.state():
-    load_params()
+    params = load_params()
+    LINE_NUMBER = params.get('LINE_NUMBER', 1)
+    SERVER_IP = params.get('SERVER_IP', '127.0.0.1')
 window.protocol("WM_DELETE_WINDOW", on_closing)
 # Запуск приложения.
 window.mainloop()
