@@ -3,9 +3,9 @@ import tkinter.messagebox as mb
 from tkinter import ttk
 import datetime as dt
 import os
+import requests
 import json
 
-LINE_NAME = 'Line name'
 PARAMS_FILENAME = 'Parameters'
 
 
@@ -195,9 +195,34 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         self.label_status_test_2.config(font=("Times", "40", "bold"), bg="White")
         self.label_status_test_2.place(x=x0, y=y0+table_height+5)
 
-    def update_values(self):
-        pass
-        self.label_current_speed_val['text'] = str('%.1f' % 999) + ' V'
+    def update_values(self, data:dict):
+        window.title( f'{data.get('pseudonym', '----')}')
+
+        self.label_current_speed_val['text'] = f'{data.get('speed_line', '***')}'
+
+        self.lab_count_minute_line_run_1['text'] = f'{data.get('count_minute_line_run_1', '***')}'
+        self.lab_count_minute_line_run_2['text'] = f'{data.get('count_minute_line_run_2', '***')}'
+        self.lab_count_minute_line_run['text'] = f'{data.get('count_minute_line_run', '***')}'
+
+        self.lab_max_value_1['text'] = f'{data.get('max_value_1', '***')}'
+        self.lab_max_value_2['text'] = f'{data.get('max_value_2', '***')}'
+        self.lab_max_value['text'] = f'{data.get('max_value', '***')}'
+
+        self.lab_average_speed_1['text'] = f'{data.get('average_speed_1', '***')}'
+        self.lab_average_speed_2['text'] = f'{data.get('average_speed_2', '***')}'
+        self.lab_average_speed['text'] = f'{data.get('average_speed', '***')}'
+
+        self.lab_made_kabel_1['text'] = f'{data.get('made_kabel_1', '***')}'
+        self.lab_made_kabel_2['text'] = f'{data.get('made_kabel_2', '***')}'
+        self.lab_made_kabel['text'] = f'{data.get('made_kabel', '***')}'
+
+        self.lab_stop_count_1['text'] = f'{data.get('stop_count_1', '***')}'
+        self.lab_stop_count_2['text'] = f'{data.get('stop_count_2', '***')}'
+        self.lab_stop_count['text'] = f'{data.get('stop_count', '***')}'
+
+        self.lab_kmv_1['text'] = f'{data.get('kmv_1', '***')}'
+        self.lab_kmv_2['text'] = f'{data.get('kmv_2', '***')}'
+        self.lab_kmv['text'] = f'{data.get('kmv', '***')}'
 
         self.label_status_test_2['text'] = 'Нет связи'
         self.label_status_test_2.config(bg="Red")
@@ -208,7 +233,7 @@ window = tk.Tk()
 # window.attributes('-fullscreen', True)
 # window.attributes('-topmost', True)
 
-window.title(LINE_NAME)
+window.title('')
 
 main_menu = MainMenu(window)
 
@@ -232,8 +257,9 @@ def update():
         skipp_update -= 1
     else:
         # Обновляем значение полей ввода вывода
-        frm_technolgical_scheme.update_values()
-        pass
+        if data := get_today_statistic(SERVER_IP, LINE_NUMBER):
+            frm_technolgical_scheme.update_values(data)
+
 
     window.after(5000, update)
 
@@ -259,6 +285,17 @@ def on_closing():
 def write_parametr(key, value):
     pass
 
+
+def get_today_statistic(server_ip:str, line_number=1):
+    # Делаем GET-запрос к внешнему API
+    response = requests.get(f'http://{server_ip}/get_today_statistic/{line_number}/')
+    # Проверяем статус-код и если всё хорошо — парсим JSON
+    if response.status_code == 200:
+        data = response.json()
+        print(f'{data=}')
+        return data['data']
+    else:
+        return False
 
 # update()
 window.after(3000, update)
