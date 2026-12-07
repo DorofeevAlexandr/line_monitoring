@@ -242,24 +242,9 @@ frm_technolgical_scheme.pack(side=tk.BOTTOM, anchor=tk.SW, fill=tk.BOTH)
 
 # =================================================================================================
 
-skipp_update = 0
-
-
-def set_skipp_update():
-    global skipp_update
-    skipp_update = 5
-
-
 def update():
-
-    global skipp_update
-    if skipp_update > 0:
-        skipp_update -= 1
-    else:
-        # Обновляем значение полей ввода вывода
-        if data := get_today_statistic(SERVER_IP, LINE_NUMBER):
-            frm_technolgical_scheme.update_values(data)
-
+    if data := get_today_statistic(SERVER_IP, LINE_NUMBER):
+        frm_technolgical_scheme.update_values(data)
 
     window.after(5000, update)
 
@@ -280,10 +265,6 @@ def save_params():
 def on_closing():
     save_params()
     window.destroy()
-
-
-def write_parametr(key, value):
-    pass
 
 
 def get_today_statistic(server_ip:str, line_number=1):
