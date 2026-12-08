@@ -58,7 +58,7 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         canvas.pack(fill=tk.BOTH, expand=1)
         bg_lab_value, fg_lab_value = "Black", 'Red'
         bg_lab, fg_lab = "gray", "black"
-        self.label_current_speed = tk.Label(self, text='Скорость линии', bg=bg_lab, fg=fg_lab)
+        self.label_current_speed = tk.Label(self, text='Скорость линии, м/мин', bg=bg_lab, fg=fg_lab)
         self.label_current_speed.config(font=("Times", "36"))
         self.label_current_speed.place(x=170, y=60)
 
@@ -198,7 +198,8 @@ class FrameTechnologicalScheme(tk.LabelFrame):
     def update_values(self, data:dict):
         window.title( f'{data.get('pseudonym', '----')}')
 
-        self.label_current_speed_val['text'] = f'{data.get('speed_line', '***')}'
+        speed_line = data.get('speed_line', 0) / 1000
+        self.label_current_speed_val['text'] = f'{speed_line:0.1f}'
 
         self.lab_count_minute_line_run_1['text'] = f'{data.get('count_minute_line_run_1', '***')}'
         self.lab_count_minute_line_run_2['text'] = f'{data.get('count_minute_line_run_2', '***')}'
