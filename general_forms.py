@@ -7,6 +7,7 @@ import requests
 import json
 
 PARAMS_FILENAME = 'Parameters'
+CYCLE_UPDATE_TIME = 15_000 # Время циклического обновления параметров в мс
 
 
 class MainMenu(tk.Frame):
@@ -253,7 +254,7 @@ def update():
     if data := get_today_statistic(SERVER_IP, LINE_NUMBER):
         frm_technolgical_scheme.update_values(data)
 
-    window.after(5000, update)
+    window.after(CYCLE_UPDATE_TIME, update)
 
 
 def load_params():
@@ -280,13 +281,14 @@ def get_today_statistic(server_ip:str, line_number=1):
     # Проверяем статус-код и если всё хорошо — парсим JSON
     if response.status_code == 200:
         data = response.json()
-        print(f'{data=}')
+        print(f'{data['update_datetime']=}')
         return data['data']
     else:
         return False
 
 # update()
-window.after(3000, update)
+# print(dt.datetime.now())
+window.after(300, update)
 if 'normal' == window.state():
     params = load_params()
     LINE_NUMBER = params.get('LINE_NUMBER', 1)
