@@ -194,43 +194,55 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         self.lab_kmv.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
         self.lab_kmv.place(x=x[3], y=y[6], anchor='center')
 
+        self.label_status_counter_connection = tk.Label(self, text='Связь со счетчиком')
+        self.label_status_counter_connection.config(font=("Times", "20", "bold"), bg="White")
+        self.label_status_counter_connection.place(x=x0+table_width, y=y0+table_height+25, anchor='ne')
 
-        self.label_status_test_2 = tk.Label(self, text='Статус 2')
-        self.label_status_test_2.config(font=("Times", "40", "bold"), bg="White")
-        self.label_status_test_2.place(x=x0, y=y0+table_height+5)
+        self.label_status_server_connection = tk.Label(self, text='Связь с сервером')
+        self.label_status_server_connection.config(font=("Times", "20", "bold"), bg="White")
+        self.label_status_server_connection.place(x=x0, y=y0+table_height+25)
 
     def update_values(self, data:dict):
-        window.title( f'{data.get('pseudonym', '----')}')
+        if data:
+            window.title( f'{data.get('pseudonym', '----')}')
 
-        speed_line = data.get('speed_line', 0) / 1000
-        self.label_current_speed_val['text'] = f'{speed_line:0.1f}'
+            speed_line = data.get('speed_line', 0) / 1000
+            self.label_current_speed_val['text'] = f'{speed_line:0.1f}'
 
-        self.lab_count_minute_line_run_1['text'] = f'{data.get('count_minute_line_run_1', '***')}'
-        self.lab_count_minute_line_run_2['text'] = f'{data.get('count_minute_line_run_2', '***')}'
-        self.lab_count_minute_line_run['text'] = f'{data.get('count_minute_line_run', '***')}'
+            self.lab_count_minute_line_run_1['text'] = f'{data.get('count_minute_line_run_1', '***')}'
+            self.lab_count_minute_line_run_2['text'] = f'{data.get('count_minute_line_run_2', '***')}'
+            self.lab_count_minute_line_run['text'] = f'{data.get('count_minute_line_run', '***')}'
 
-        self.lab_max_value_1['text'] = f'{data.get('max_value_1', '***').strip()}'
-        self.lab_max_value_2['text'] = f'{data.get('max_value_2', '***').strip()}'
-        self.lab_max_value['text'] = f'{data.get('max_value', '***').strip()}'
+            self.lab_max_value_1['text'] = f'{data.get('max_value_1', '***').strip()}'
+            self.lab_max_value_2['text'] = f'{data.get('max_value_2', '***').strip()}'
+            self.lab_max_value['text'] = f'{data.get('max_value', '***').strip()}'
 
-        self.lab_average_speed_1['text'] = f'{data.get('average_speed_1', '***').strip()}'
-        self.lab_average_speed_2['text'] = f'{data.get('average_speed_2', '***').strip()}'
-        self.lab_average_speed['text'] = f'{data.get('average_speed', '***').strip()}'
+            self.lab_average_speed_1['text'] = f'{data.get('average_speed_1', '***').strip()}'
+            self.lab_average_speed_2['text'] = f'{data.get('average_speed_2', '***').strip()}'
+            self.lab_average_speed['text'] = f'{data.get('average_speed', '***').strip()}'
 
-        self.lab_made_kabel_1['text'] = f'{data.get('made_kabel_1', '***').strip()}'
-        self.lab_made_kabel_2['text'] = f'{data.get('made_kabel_2', '***').strip()}'
-        self.lab_made_kabel['text'] = f'{data.get('made_kabel', '***').strip()}'
+            self.lab_made_kabel_1['text'] = f'{data.get('made_kabel_1', '***').strip()}'
+            self.lab_made_kabel_2['text'] = f'{data.get('made_kabel_2', '***').strip()}'
+            self.lab_made_kabel['text'] = f'{data.get('made_kabel', '***').strip()}'
 
-        self.lab_stop_count_1['text'] = f'{data.get('stop_count_1', '***')}'
-        self.lab_stop_count_2['text'] = f'{data.get('stop_count_2', '***')}'
-        self.lab_stop_count['text'] = f'{data.get('stop_count', '***')}'
+            self.lab_stop_count_1['text'] = f'{data.get('stop_count_1', '***')}'
+            self.lab_stop_count_2['text'] = f'{data.get('stop_count_2', '***')}'
+            self.lab_stop_count['text'] = f'{data.get('stop_count', '***')}'
 
-        self.lab_kmv_1['text'] = f'{data.get('kmv_1', '***').strip()}'
-        self.lab_kmv_2['text'] = f'{data.get('kmv_2', '***').strip()}'
-        self.lab_kmv['text'] = f'{data.get('kmv', '***').strip()}'
+            self.lab_kmv_1['text'] = f'{data.get('kmv_1', '***').strip()}'
+            self.lab_kmv_2['text'] = f'{data.get('kmv_2', '***').strip()}'
+            self.lab_kmv['text'] = f'{data.get('kmv', '***').strip()}'
 
-        self.label_status_test_2['text'] = 'Нет связи'
-        self.label_status_test_2.config(bg="Red")
+            self.label_status_counter_connection['text'] = \
+                'Счетчик в сети' if data.get('connection_counter', False) else 'Нет связи со счетчиком'
+            bg_status_color = 'gray' if data.get('connection_counter', False) else 'Red'
+            self.label_status_counter_connection.config(bg=bg_status_color)
+
+            self.label_status_server_connection['text'] = 'Сервер в сети'
+            self.label_status_server_connection.config(bg="gray")
+        else:
+            self.label_status_server_connection['text'] = 'Нет связи с сервером'
+            self.label_status_server_connection.config(bg="Red")
 
 
 # Создается новое окно с заголовком.
@@ -251,8 +263,8 @@ frm_technolgical_scheme.pack(side=tk.BOTTOM, anchor=tk.SW, fill=tk.BOTH)
 # =================================================================================================
 
 def update():
-    if data := get_today_statistic(SERVER_IP, LINE_NUMBER):
-        frm_technolgical_scheme.update_values(data)
+    data = get_today_statistic(SERVER_IP, LINE_NUMBER)
+    frm_technolgical_scheme.update_values(data)
 
     window.after(CYCLE_UPDATE_TIME, update)
 
