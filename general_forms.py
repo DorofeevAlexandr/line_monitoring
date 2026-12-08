@@ -205,25 +205,25 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         self.lab_count_minute_line_run_2['text'] = f'{data.get('count_minute_line_run_2', '***')}'
         self.lab_count_minute_line_run['text'] = f'{data.get('count_minute_line_run', '***')}'
 
-        self.lab_max_value_1['text'] = f'{data.get('max_value_1', '***')}'
-        self.lab_max_value_2['text'] = f'{data.get('max_value_2', '***')}'
-        self.lab_max_value['text'] = f'{data.get('max_value', '***')}'
+        self.lab_max_value_1['text'] = f'{data.get('max_value_1', '***').strip()}'
+        self.lab_max_value_2['text'] = f'{data.get('max_value_2', '***').strip()}'
+        self.lab_max_value['text'] = f'{data.get('max_value', '***').strip()}'
 
-        self.lab_average_speed_1['text'] = f'{data.get('average_speed_1', '***')}'
-        self.lab_average_speed_2['text'] = f'{data.get('average_speed_2', '***')}'
-        self.lab_average_speed['text'] = f'{data.get('average_speed', '***')}'
+        self.lab_average_speed_1['text'] = f'{data.get('average_speed_1', '***').strip()}'
+        self.lab_average_speed_2['text'] = f'{data.get('average_speed_2', '***').strip()}'
+        self.lab_average_speed['text'] = f'{data.get('average_speed', '***').strip()}'
 
-        self.lab_made_kabel_1['text'] = f'{data.get('made_kabel_1', '***')}'
-        self.lab_made_kabel_2['text'] = f'{data.get('made_kabel_2', '***')}'
-        self.lab_made_kabel['text'] = f'{data.get('made_kabel', '***')}'
+        self.lab_made_kabel_1['text'] = f'{data.get('made_kabel_1', '***').strip()}'
+        self.lab_made_kabel_2['text'] = f'{data.get('made_kabel_2', '***').strip()}'
+        self.lab_made_kabel['text'] = f'{data.get('made_kabel', '***').strip()}'
 
         self.lab_stop_count_1['text'] = f'{data.get('stop_count_1', '***')}'
         self.lab_stop_count_2['text'] = f'{data.get('stop_count_2', '***')}'
         self.lab_stop_count['text'] = f'{data.get('stop_count', '***')}'
 
-        self.lab_kmv_1['text'] = f'{data.get('kmv_1', '***')}'
-        self.lab_kmv_2['text'] = f'{data.get('kmv_2', '***')}'
-        self.lab_kmv['text'] = f'{data.get('kmv', '***')}'
+        self.lab_kmv_1['text'] = f'{data.get('kmv_1', '***').strip()}'
+        self.lab_kmv_2['text'] = f'{data.get('kmv_2', '***').strip()}'
+        self.lab_kmv['text'] = f'{data.get('kmv', '***').strip()}'
 
         self.label_status_test_2['text'] = 'Нет связи'
         self.label_status_test_2.config(bg="Red")
