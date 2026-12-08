@@ -231,6 +231,9 @@ class FrameTechnologicalScheme(tk.LabelFrame):
 
 # Создается новое окно с заголовком.
 window = tk.Tk()
+window.overrideredirect(False)
+window.geometry("{0}x{1}+0+0".format(window.winfo_screenwidth(), window.winfo_screenheight()))
+# window.attributes('-zoomed', True)      # Развернуть (Maximize)
 # window.attributes('-fullscreen', True)
 # window.attributes('-topmost', True)
 
