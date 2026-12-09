@@ -6,8 +6,8 @@ import os
 import requests
 import json
 
-PARAMS_FILENAME = 'Parameters'
-CYCLE_UPDATE_TIME = 15_000 # Время циклического обновления параметров в мс
+PARAMS_FILENAME = 'Parameters.json'
+CYCLE_UPDATE_TIME = 60_000 # Время циклического обновления параметров в мс
 
 
 class MainMenu(tk.Frame):
