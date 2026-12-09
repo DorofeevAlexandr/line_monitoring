@@ -202,8 +202,12 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         self.label_status_server_connection.config(font=("Times", "20", "bold"), bg="White")
         self.label_status_server_connection.place(x=x0, y=y0+table_height+25)
 
-    def update_values(self, data:dict):
+    def update_values(self, all_data:dict):
+        # print()
+        # print(f'{data0=}')
+        data = all_data.get('data', dict())
         if data:
+            # print(f'{data=}')
             window.title( f'{data.get('pseudonym', '----')}')
 
             speed_line = data.get('speed_line', 0) / 1000
@@ -238,7 +242,7 @@ class FrameTechnologicalScheme(tk.LabelFrame):
             bg_status_color = 'gray' if data.get('connection_counter', False) else 'Red'
             self.label_status_counter_connection.config(bg=bg_status_color)
 
-            self.label_status_server_connection['text'] = 'Сервер в сети'
+            self.label_status_server_connection['text'] = f'Ответ сервера - {all_data.get('execution_time', '***')}'
             self.label_status_server_connection.config(bg="gray")
         else:
             self.label_status_server_connection['text'] = 'Нет связи с сервером'
@@ -273,6 +277,7 @@ def load_params():
     if os.path.isfile(PARAMS_FILENAME):
         with open(PARAMS_FILENAME, 'r') as json_file:
             data = json.load(json_file)
+            print(f'{data=}')
             return data
     else:
         return dict()
