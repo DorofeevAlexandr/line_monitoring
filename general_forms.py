@@ -64,7 +64,7 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         self.label_current_speed.place(x=170, y=60)
 
         self.label_current_speed_val = tk.Label(self, text='***')
-        self.label_current_speed_val.config(font=("Times", "100", "bold"), bg=bg_lab_value, fg=fg_lab_value)
+        self.label_current_speed_val.config(font=("Times", "90", "bold"), bg=bg_lab_value, fg=fg_lab_value)
         self.label_current_speed_val.place(x=700, y=6)
 
         # Заполняем шапку таблицы статистики
@@ -109,12 +109,12 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         self.label_stop_count.config(font=("Times", "36"), bg=bg_lab, fg=fg_lab)
         self.label_stop_count.place(x=x[0], y=y[5])
 
-        self.label_kmv = tk.Label(self, text='КМВ')
+        self.label_kmv = tk.Label(self, text='КМВ, %')
         self.label_kmv.config(font=("Times", "36"), bg=bg_lab, fg=fg_lab)
         self.label_kmv.place(x=x[0], y=y[6])
 
         # Заполняем значения таблицы статистики
-        font_lab_value = ("Times", "70", "bold")
+        font_lab_value = ("Times", "60", "bold")
         x = [x0 + 10]
         for col_num in range(col_count ):
             x.append(x0 + col0_width + col_width * col_num + col_width // 2)
