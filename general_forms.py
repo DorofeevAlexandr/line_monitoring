@@ -288,14 +288,17 @@ def on_closing():
 
 
 def get_today_statistic(server_ip:str, line_number=1):
-    # Делаем GET-запрос к внешнему API
-    response = requests.get(f'http://{server_ip}/get_today_statistic/{line_number}/')
-    # Проверяем статус-код и если всё хорошо — парсим JSON
-    if response.status_code == 200:
-        data = response.json()
-        print(f'{data['update_datetime']=}')
-        return data['data']
-    else:
+    try:
+        # Делаем GET-запрос к внешнему API
+        response = requests.get(f'http://{server_ip}/get_today_statistic/{line_number}/')
+        # Проверяем статус-код и если всё хорошо — парсим JSON
+        if response.status_code == 200:
+            data = response.json()
+            print(f'{data=}')
+            return data
+        else:
+            return False
+    except:
         return False
 
 # update()
