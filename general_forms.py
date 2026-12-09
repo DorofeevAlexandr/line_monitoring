@@ -259,7 +259,7 @@ window.geometry("{0}x{1}+0+0".format(window.winfo_screenwidth(), window.winfo_sc
 
 window.title('')
 
-main_menu = MainMenu(window)
+# main_menu = MainMenu(window)
 
 frm_technolgical_scheme = FrameTechnologicalScheme(window)
 frm_technolgical_scheme.pack(side=tk.BOTTOM, anchor=tk.SW, fill=tk.BOTH)
