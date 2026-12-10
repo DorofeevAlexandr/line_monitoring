@@ -206,10 +206,8 @@ class FrameTechnologicalScheme(tk.LabelFrame):
 
     def update_values(self, all_data:dict):
         bg_lab, fg_lab = "black", "white"
-        # print()
-        # print(f'{data0=}')
-        data = all_data.get('data', dict())
-        if data:
+        if all_data and type(all_data)==dict:
+            data = all_data.get('data', dict())
             # print(f'{data=}')
             window.title( f'{data.get('pseudonym', '----')}')
 
