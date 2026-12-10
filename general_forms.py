@@ -37,19 +37,20 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         tk.LabelFrame.__init__(self, parent)
         self.pack(expand=1)
         canvas = tk.Canvas(self, bg="black")
-        x0, y0 = 30, 150
+        x0, y0 = 10, 150
         row_count, col_count = 7, 4
-        table_width, table_height = 1800, 760
+        table_width, table_height = 1890, 820
 
-        row_height = table_height // row_count
+        row0_height = 65
+        row_height = (table_height - row0_height) // (row_count - 1)
         col0_width = 500
         col_width = (table_width - col0_width) // (col_count - 1)
 
         # Рисуем таблицу
         canvas.create_rectangle(x0, y0, x0 + table_width, y0 + table_height, width=1, outline="white")
         # Рисуем строки таблицы
-        for row_num in range(1, row_count):
-            canvas.create_line(x0, y0 + row_height * row_num, x0 + table_width, y0 + row_height * row_num, dash=(4, 2),
+        for row_num in range(0, row_count - 1):
+            canvas.create_line(x0, y0 + row0_height + row_height * row_num, x0 + table_width, y0 + row0_height + row_height * row_num, dash=(4, 2),
                                fill="white")
         # Рисуем колонки таблицы
         for col_num in range(col_count - 1):
@@ -61,10 +62,10 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         bg_lab, fg_lab = "black", "white"
         self.label_current_speed = tk.Label(self, text='Скорость линии, м/мин', bg=bg_lab, fg=fg_lab)
         self.label_current_speed.config(font=("Times", "36"))
-        self.label_current_speed.place(x=170, y=60)
+        self.label_current_speed.place(x=170, y=40)
 
         self.label_current_speed_val = tk.Label(self, text='***')
-        self.label_current_speed_val.config(font=("Times", "90", "bold"), bg=bg_lab_value, fg=fg_lab_value)
+        self.label_current_speed_val.config(font=("Times", "91", "bold"), bg=bg_lab_value, fg=fg_lab_value)
         self.label_current_speed_val.place(x=700, y=6)
 
         # Заполняем шапку таблицы статистики
@@ -72,55 +73,56 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         for col_num in range(col_count ):
             x.append(x0 + col0_width + col_width * col_num + col_width // 2)
         # print(f'{x=}')
-        y = []
-        for row_num in range(row_count + 1):
-            y.append(y0 + row_height * row_num + row_height // 3)
+        y = [y0 + row0_height ]
+        for row_num in range(row_count):
+            y.append(y0 + row0_height + row_height * row_num  + row_height // 2)
         # print(f'{y=}')
 
         self.label_1 = tk.Label(self, text='1 Смена')
         self.label_1.config(font=("Times", "36"), bg=bg_lab, fg=fg_lab)
-        self.label_1.place(x=x[1], y=y[0], anchor='n')
+        self.label_1.place(x=x[1], y=y[0], anchor='s')
 
         self.label_2 = tk.Label(self, text='2 Смена')
         self.label_2.config(font=("Times", "36"), bg=bg_lab, fg=fg_lab)
-        self.label_2.place(x=x[2], y=y[0], anchor='n')
+        self.label_2.place(x=x[2], y=y[0], anchor='s')
 
         self.label_3 = tk.Label(self, text='Сутки')
         self.label_3.config(font=("Times", "36"), bg=bg_lab, fg=fg_lab)
-        self.label_3.place(x=x[3], y=y[0], anchor='n')
+        self.label_3.place(x=x[3], y=y[0], anchor='s')
 
         self.label_count_minute_line_run = tk.Label(self, text='Время работы')
         self.label_count_minute_line_run.config(font=("Times", "36"), bg=bg_lab, fg=fg_lab)
-        self.label_count_minute_line_run.place(x=x[0], y=y[1])
+        self.label_count_minute_line_run.place(x=x[0], y=y[1], anchor='w')
 
         self.label_max_value = tk.Label(self, text='Макс. скорость, м/мин')
         self.label_max_value.config(font=("Times", "36"), bg=bg_lab, fg=fg_lab)
-        self.label_max_value.place(x=x[0], y=y[2])
+        self.label_max_value.place(x=x[0], y=y[2], anchor='w')
 
         self.label_average_speed = tk.Label(self, text='Средн. скорость, м/мин')
         self.label_average_speed.config(font=("Times", "36"), bg=bg_lab, fg=fg_lab)
-        self.label_average_speed.place(x=x[0], y=y[3])
+        self.label_average_speed.place(x=x[0], y=y[3], anchor='w')
 
         self.label_made_kabel = tk.Label(self, text='Изготовленно, км')
         self.label_made_kabel.config(font=("Times", "36"), bg=bg_lab, fg=fg_lab)
-        self.label_made_kabel.place(x=x[0], y=y[4])
+        self.label_made_kabel.place(x=x[0], y=y[4], anchor='w')
 
         self.label_stop_count = tk.Label(self, text='Количество остановок')
         self.label_stop_count.config(font=("Times", "36"), bg=bg_lab, fg=fg_lab)
-        self.label_stop_count.place(x=x[0], y=y[5])
+        self.label_stop_count.place(x=x[0], y=y[5], anchor='w')
 
         self.label_kmv = tk.Label(self, text='КМВ, %')
         self.label_kmv.config(font=("Times", "36"), bg=bg_lab, fg=fg_lab)
-        self.label_kmv.place(x=x[0], y=y[6])
+        self.label_kmv.place(x=x[0], y=y[6], anchor='w')
 
         # Заполняем значения таблицы статистики
-        font_lab_value = ("Times", "60", "bold")
+        font_lab_value = ("Times", "75", "bold")
         x = [x0 + 10]
         for col_num in range(col_count ):
             x.append(x0 + col0_width + col_width * col_num + col_width // 2)
-        y = []
-        for row_num in range(row_count + 1):
-            y.append(y0 + row_height * row_num + row_height // 2)
+
+        y = [y0 + row0_height]
+        for row_num in range(row_count):
+            y.append(y0 + row0_height + row_height * row_num + row_height // 2)
 
         self.lab_count_minute_line_run_1 = tk.Label(self, text='***')
         self.lab_count_minute_line_run_1.config(font=font_lab_value, bg=bg_lab_value, fg=fg_lab_value)
@@ -196,11 +198,11 @@ class FrameTechnologicalScheme(tk.LabelFrame):
 
         self.label_status_counter_connection = tk.Label(self, text='Связь со счетчиком')
         self.label_status_counter_connection.config(font=("Times", "20", "bold"), bg=bg_lab, fg=fg_lab)
-        self.label_status_counter_connection.place(x=x0+table_width, y=y0+table_height+25, anchor='ne')
+        self.label_status_counter_connection.place(x=x0+table_width, y=y0+table_height+1, anchor='ne')
 
         self.label_status_server_connection = tk.Label(self, text='Связь с сервером')
         self.label_status_server_connection.config(font=("Times", "20", "bold"), bg=bg_lab, fg=fg_lab)
-        self.label_status_server_connection.place(x=x0, y=y0+table_height+25)
+        self.label_status_server_connection.place(x=x0, y=y0+table_height+1)
 
     def update_values(self, all_data:dict):
         bg_lab, fg_lab = "black", "white"
