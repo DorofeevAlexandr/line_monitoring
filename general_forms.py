@@ -36,7 +36,7 @@ class FrameTechnologicalScheme(tk.LabelFrame):
     def __init__(self, parent=None):
         tk.LabelFrame.__init__(self, parent)
         self.pack(expand=1)
-        canvas = tk.Canvas(self, bg="gray")
+        canvas = tk.Canvas(self, bg="black")
         x0, y0 = 30, 150
         row_count, col_count = 7, 4
         table_width, table_height = 1800, 760
@@ -58,7 +58,7 @@ class FrameTechnologicalScheme(tk.LabelFrame):
 
         canvas.pack(fill=tk.BOTH, expand=1)
         bg_lab_value, fg_lab_value = "Black", 'Red'
-        bg_lab, fg_lab = "gray", "black"
+        bg_lab, fg_lab = "black", "white"
         self.label_current_speed = tk.Label(self, text='Скорость линии, м/мин', bg=bg_lab, fg=fg_lab)
         self.label_current_speed.config(font=("Times", "36"))
         self.label_current_speed.place(x=170, y=60)
@@ -195,14 +195,15 @@ class FrameTechnologicalScheme(tk.LabelFrame):
         self.lab_kmv.place(x=x[3], y=y[6], anchor='center')
 
         self.label_status_counter_connection = tk.Label(self, text='Связь со счетчиком')
-        self.label_status_counter_connection.config(font=("Times", "20", "bold"), bg="White")
+        self.label_status_counter_connection.config(font=("Times", "20", "bold"), bg=bg_lab, fg=fg_lab)
         self.label_status_counter_connection.place(x=x0+table_width, y=y0+table_height+25, anchor='ne')
 
         self.label_status_server_connection = tk.Label(self, text='Связь с сервером')
-        self.label_status_server_connection.config(font=("Times", "20", "bold"), bg="White")
+        self.label_status_server_connection.config(font=("Times", "20", "bold"), bg=bg_lab, fg=fg_lab)
         self.label_status_server_connection.place(x=x0, y=y0+table_height+25)
 
     def update_values(self, all_data:dict):
+        bg_lab, fg_lab = "black", "white"
         # print()
         # print(f'{data0=}')
         data = all_data.get('data', dict())
@@ -239,11 +240,11 @@ class FrameTechnologicalScheme(tk.LabelFrame):
 
             self.label_status_counter_connection['text'] = \
                 'Счетчик в сети' if data.get('connection_counter', False) else 'Нет связи со счетчиком'
-            bg_status_color = 'gray' if data.get('connection_counter', False) else 'Red'
+            bg_status_color = bg_lab if data.get('connection_counter', False) else 'Red'
             self.label_status_counter_connection.config(bg=bg_status_color)
 
             self.label_status_server_connection['text'] = f'Ответ сервера - {all_data.get('execution_time', '***')}'
-            self.label_status_server_connection.config(bg="gray")
+            self.label_status_server_connection.config(bg=bg_lab)
         else:
             self.label_status_server_connection['text'] = 'Нет связи с сервером'
             self.label_status_server_connection.config(bg="Red")
